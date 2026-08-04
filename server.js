@@ -109,6 +109,7 @@ async function setupOAuth2() {
 
     oauth2Client = createOAuth2Client(envVars.clientId, envVars.clientSecret);
     const authUrl = generateAuthUrl(oauth2Client);
+    global.authUrl = authUrl;
     displayAuthInstructions(authUrl);
 
     return await waitForBrowserAuth();
@@ -707,12 +708,17 @@ app.get("/auth", (req, res) => {
         <div class="step">
           <h3>📋 단계별 안내</h3>
           <ol>
-            <li>터미널에서 제공된 URL을 브라우저에서 열기</li>
+            <li>아래 Google 인증 URL을 클릭하여 브라우저에서 열기</li>
             <li>Google 계정으로 로그인하고 권한 허용</li>
             <li>인증 코드를 복사</li>
             <li>아래 입력창에 인증 코드 입력</li>
             <li>제출 버튼 클릭</li>
           </ol>
+        </div>
+
+        <div class="step" style="border-left-color: #28a745;">
+          <h3>🔗 Google 인증 URL</h3>
+          <a href="${global.authUrl || '#'}" target="_blank" style="word-break: break-all;">${global.authUrl || '서버 재시작 필요'}</a>
         </div>
 
         <form id="authForm">
